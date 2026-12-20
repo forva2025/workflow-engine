@@ -1,0 +1,26 @@
+{
+  "name": "workflow-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 app/*.test.js core/*.test.js",
+    "start": "node core/start.js",
+    "build": "esbuild core/ui.jsx --bundle --outfile=dist/app.js",
+    "smoke": "node core/smoke.js",
+    "test:protected": "node core/protected.js",
+    "migrate": "node core/migrate.js",
+    "contract": "node core/contracts.js",
+    "test:browser": "node core/browser.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "esbuild": "^0.28.2",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "Run approvals, delays and parallel tasks with a durable decision trail.",
+  "engines": {
+    "node": ">=26"
+  }
+}

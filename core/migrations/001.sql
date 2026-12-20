@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS schema_versions(version integer PRIMARY KEY, installed_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS service_lock(singleton boolean PRIMARY KEY CHECK(singleton), revision bigint NOT NULL DEFAULT 0);
+INSERT INTO service_lock(singleton) VALUES(true) ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS inbox(id text PRIMARY KEY, answer jsonb NOT NULL);
+ALTER TABLE inbox ADD COLUMN IF NOT EXISTS fingerprint text;
+ALTER TABLE inbox ADD COLUMN IF NOT EXISTS received_at timestamptz DEFAULT now();
+CREATE TABLE IF NOT EXISTS outbox(seq bigserial PRIMARY KEY, message jsonb NOT NULL);
+ALTER TABLE outbox ADD COLUMN IF NOT EXISTS attempts integer NOT NULL DEFAULT 0;
+ALTER TABLE outbox ADD COLUMN IF NOT EXISTS available_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE outbox ADD COLUMN IF NOT EXISTS failed_at timestamptz;
+CREATE INDEX IF NOT EXISTS pending_delivery ON outbox(seq) WHERE failed_at IS NULL;
+CREATE TABLE IF NOT EXISTS command_audit(id text PRIMARY KEY, operation text NOT NULL, principal text NOT NULL, recorded_at timestamptz DEFAULT now());
+CREATE INDEX IF NOT EXISTS audit_time ON command_audit(recorded_at);

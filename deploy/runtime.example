@@ -1,0 +1,10 @@
+# Illustrative values only. Replace each placeholder outside this repository.
+NODE_ENV=production
+LAB_AUTH=required
+PORT=4200
+LAB_ORIGIN=https://operators.example.invalid
+LAB_WORKSPACE=team_one
+LAB_IDENTITIES='[{"name":"staff","workspace":"team_one","role":"operator","expiresAt":"<UTC ISO date>","digest":"<64 hex digits>"}]'
+LAB_PG_DESIGNER=<runtime connection URL>
+LAB_PG_ORCHESTRATOR=<runtime connection URL>
+LAB_PG_ACTIONS=<runtime connection URL>

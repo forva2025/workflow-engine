@@ -1,0 +1,25 @@
+body{background:#f1f4f1;color:#163436;font:16px/1.45 system-ui;margin:0}main{max-width:1260px;margin:auto;padding:3vw}header{background:#103c40;color:white;padding:32px;border-radius:18px}h1{font-size:clamp(30px,4vw,54px);line-height:1.06;margin:15px 0 26px}small{font-weight:bold;text-transform:uppercase;letter-spacing:.13em;color:#167661}header small{color:#a2edcc}button,select,input{font:inherit;border-radius:8px;padding:9px 12px;box-sizing:border-box}button{cursor:pointer;border:0;background:#116650;color:white;font-weight:600}button:hover,button[aria-pressed=true]{background:#b0f2cc;color:#183f37}nav{display:flex;flex-wrap:wrap;gap:8px}nav button{background:#235458;text-transform:capitalize}output{display:block;position:sticky;top:0;padding:14px;background:#f1f4f1;color:#145d4d;font-weight:600}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}form,article{padding:20px;background:white;border:1px solid #dce5df;border-radius:14px;margin-bottom:10px}form{display:flex;flex-direction:column}label{display:block;color:#446060;font-size:14px}select,input{display:block;width:100%;margin:4px 0 14px;background:#f9fbfa;border:1px solid #c6d6d3}form button{margin-top:auto}h2,h3,label:first-letter{text-transform:capitalize}h3{margin:4px 0 14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:10px;border-bottom:1px solid #e9efed;white-space:nowrap}th{color:#547572;background:#f5f8f6}tr:hover{background:#edfaf4}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:620px}.seats button{padding:8px 0;font-size:clamp(10px,2vw,16px)}button:disabled{background:#d7dedd;color:#697575;cursor:default}summary{font-weight:700;cursor:pointer;margin-bottom:14px}progress{accent-color:#116650}
+
+fieldset{border:0;padding:0;margin:0;min-width:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e08e23}output{z-index:3;display:flex;align-items:center;gap:12px;flex-wrap:wrap}button{overflow-wrap:anywhere}
+
+body{background:#f4f6fa;color:#162336;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1280px;padding:26px 4vw 80px}
+header{background:var(--brand);padding:30px 36px;border-radius:18px;position:relative;overflow:hidden}
+header small{color:white;opacity:.9}header h1{margin:10px 0;font-weight:700;letter-spacing:-.04em;font-size:clamp(32px,4vw,49px)}
+header p{margin:4px 0 22px;max-width:740px;font-size:17px;color:white}
+header nav button{background:#ffffff20;color:white}header nav button[aria-pressed=true],header nav button:hover{background:white;color:var(--brand)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.summary section{background:white;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #dde3ed;border-top:3px solid;border-radius:12px;padding:16px 22px;font-weight:600;color:#516176}
+.summary strong{font-size:27px;color:#162336}
+output{background:#f4f6fa;color:var(--brand);padding:13px 3px}
+small,summary,a{color:var(--brand)}button{background:var(--brand)}button:hover,button[aria-pressed=true]{background:#e4ebf8;color:#172033}
+select,input{background:white;border:1px solid #cfd7e2}
+form,article{border:1px solid #dde3ed;box-shadow:0 3px 8px #17203305;padding:20px 24px}
+h2,h3{letter-spacing:-.025em}article>h2{margin:0 0 8px}
+.grid{margin-top:15px;align-items:stretch}
+form h3{font-size:20px}label{font-weight:500}button{padding:10px 15px}
+details article{margin-top:10px}progress{accent-color:var(--brand);max-width:100%}
+@media(max-width:640px){main{padding:12px}.summary{gap:6px}.summary section{display:block;padding:8px;font-size:12px}.summary strong{display:block;font-size:20px}header{padding:22px}form,article{padding:15px}}
+
+.focusRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e0e6ee;padding:12px 0 4px;color:#47576e}.focusRow strong{color:#162336}.focusRow div{overflow-wrap:anywhere}.focus h2{font-size:20px}.focus p{color:#47576e}header h1{overflow-wrap:anywhere}svg{max-width:100%}fieldset.grid{width:100%;box-sizing:border-box}article{min-width:0;overflow-wrap:anywhere}

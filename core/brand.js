@@ -1,0 +1,1 @@
+export const accent="#245c4c",description="Run approvals, delays and parallel tasks with a durable decision trail.",metrics=[{"name":"Versions","path":"designer.versions"},{"name":"Runs","path":"orchestrator.runs"},{"name":"Outcomes","path":"orchestrator.history"}]
