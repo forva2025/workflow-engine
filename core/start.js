@@ -50,6 +50,7 @@ const server=createServer({requestTimeout:15000,headersTimeout:10000},async(req,
    res.setHeader('Content-Type',type+'; charset=utf-8')
    return res.end(readFileSync(path))
   }
+  if(['/favicon.ico','/ready','/live','/metrics'].includes(req.url))requireValue(req.method==='GET',405,'Use GET')
   if(req.url==='/favicon.ico'){res.writeHead(204);return res.end()}
   if(req.url==='/live')return json({live:true})
   if(req.url==='/ready'){
@@ -67,7 +68,7 @@ const server=createServer({requestTimeout:15000,headersTimeout:10000},async(req,
   if(req.method==='GET'){
    if(!legacy){requireValue(!op,405,'Use POST');return json(await call(name,'read',user))}
    const services=Object.fromEntries(await Promise.all(names.map(async n=>[n,await call(n,'read',user)])))
-   return json({user,title:app.title,forms:[...app.forms,...app.tools].filter(f=>permitted(user,f[1])),services})
+   return json({user,title:app.title,forms:[...app.forms,...app.tools].filter(f=>permitted(user,f[1],f[0])),services})
   }
   requireValue(allow(user.name),429,'Command limit reached')
   requireValue(req.headers['content-type']?.split(';')[0]==='application/json',415,'Use JSON')
@@ -107,7 +108,7 @@ for(const source of names){
    const {to,op,id,args}=row.message
    try{
     requireValue(edges[source].includes(to+'.'+op),403,'Invalid message route')
-    await call(to,'event',{id:'event:'+source+':'+id,op,args,actor:'service:'+source})
+    await call(to,'event',{source,id:'event:'+source+':'+id,op,args,actor:'service:'+source})
     await call(source,'ack',row.seq)
    }catch{await call(source,'fail',row.seq);console.warn(JSON.stringify({source,seq:row.seq,attempt:row.attempts+1}))}
   }catch{if(!stopping)console.warn(JSON.stringify({source,event:'relay_unavailable'}))}

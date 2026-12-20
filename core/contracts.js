@@ -13,7 +13,7 @@ export function contract(app){
   }
   paths['/v1/'+service+'/'+op]={post:{
     operationId:service+'_'+op,summary:label,tags:[service],
-    'x-minimum-role':permitted({role:'operator'},op)?'operator':'admin',
+    'x-minimum-role':permitted({role:'operator'},op,service)?'operator':'admin',
     parameters:[{in:'header',name:'Idempotency-Key',schema:{type:'string',pattern:'^[A-Za-z0-9_.-]{1,100}$'}}],
     requestBody:{required:true,content:{'application/json':{schema:{type:'object',additionalProperties:false,properties,required:Object.keys(fields)}}}},
     responses:{200:{description:'Command committed locally. Related service projections may still be pending.'},...status}

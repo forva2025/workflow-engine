@@ -25,7 +25,19 @@ try{
  assert.equal((await call('/api')).status,401)
  assert.equal((await call('/metrics',viewer)).status,403)
  assert.equal((await call('/metrics',admin)).status,200)
- assert.equal((await call('/api',viewer)).status,200)
+ const projection=await (await call('/api',viewer)).json()
+ assert.deepEqual(projection.forms,[])
+ for(const service of project.services){
+  assert.equal((await call('/v1/'+service)).status,401)
+  assert.deepEqual(await (await call('/v1/'+service,viewer)).json(),projection.services[service])
+ }
+ for(const [to,op,,options] of [...app.forms,...app.tools]){
+  const args=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,Array.isArray(v)?v[0]:v]))
+  assert.equal((await call('/api',viewer,{to,op,args})).status,403)
+  assert.equal((await call('/v1/'+to+'/'+op,viewer,args)).status,403)
+ }
+ assert.equal((await call('/api',viewer,{principal:{role:'admin'},to:'x',op:'y',args:{}})).status,400)
+ assert.equal((await call('/metrics',admin,{})).status,405)
  const [s,o,,fixture]=app.forms[0]
  assert.equal((await call('/v1/'+s+'/'+o,admin,fixture)).status,200)
  await pause(1200)
@@ -38,6 +50,7 @@ try{
  const headers={'Idempotency-Key':'same-request'}
  const replies=await Promise.all(Array.from({length:8},()=>call(path,operator,data,headers)))
  for(const res of replies)assert.equal(res.status,200,await res.text())
+ assert.equal((await call('/api',operator,{to:target,op,args:data},headers)).status,200)
  const changed={...data}
  const field=Object.keys(fields).find(k=>typeof fields[k]==='string'&&!['member','author','student','buyer','agent','reviewer','org','user'].includes(k))
  if(field)changed[field]+='9';else changed.restaurant='Deli'
@@ -49,6 +62,7 @@ try{
  const [to,action,args]=project.denial
  if(project.delay)await pause(project.delay)
  assert.equal((await call('/v1/'+to+'/'+action,other,args)).status,403,'Resource must be guarded')
+ assert.equal((await call('/api',other,{to,op:action,args})).status,403)
  assert.equal((await call('/v1/'+target+'/tick',admin,{})).status,404)
  console.log('PASS',project.id,'8 concurrent requests, scope, role, conflict, ownership and private operation')
 }finally{

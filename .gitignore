@@ -7,3 +7,22 @@ dist/
 .local/
 *.pem
 *.key
+
+# Local deployment material, caches and database artifacts
+runtime.env
+*.env
+.npmrc
+*.pfx
+*.p12
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.tgz
+*.zip
+coverage/
+.cache/
+.pgpass
+*.sql.gz
+pgdata/
+.DS_Store

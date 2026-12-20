@@ -4,6 +4,10 @@ import {database} from './db.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
+const actor='fixture'
+const principal={name:actor,workspace:'demo',role:'admin',until:Date.now()+600000}
+const to='orchestrator',op='start'
+const fixture=(key,args={})=>({actor,principal,to,op,args,id:actor+':'+op+':'+key})
 test('migrate legacy rows once, preserve history and enforce balance constraints',async()=>{
  const db=new PGlite('memory://')
  const q=async(sql,values)=>(await db.query(sql,values)).rows
@@ -26,11 +30,11 @@ test('migrate legacy rows once, preserve history and enforce balance constraints
 })
 
 test('malformed event and changed rows roll back together',async()=>{
- const db=await database('sample',{orders:[]},true)
+ const db=await database('sample',{orders:[]},true,to)
  try{
-  await assert.rejects(db.execute({actions:{write(s,a,send){
+  await assert.rejects(db.execute({actions:{[op](s,a,send){
    s.orders.push({id:'1'},{id:'1'});send('a','changed')
-  }}},{op:'write',id:'duplicate'}),{code:'23505'})
+  }}},fixture('duplicate')),{code:'23505'})
   assert.deepEqual(await db.read(),{orders:[]})
   assert.deepEqual(await db.stats(),{pending:0,failed:0})
  }finally{await db.close()}

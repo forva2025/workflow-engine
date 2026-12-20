@@ -1,57 +1,52 @@
 # Local verification · Workflow engine
 
-Windows, Node.js 26.15.1, npm 11.21.3, React 19.3.1, PGlite 0.6.3 and installed Google Chrome. Commands ran from this repository with synthetic local data. No managed or standalone PostgreSQL server was used. These are captured summaries of successful runs, with trace IDs and incidental output omitted.
-
-Chrome held its temporary profile after the initial interaction. The final browser test repeated the journey and exited cleanly.
+Windows with Node.js v26.15.1, existing dependencies, installed Chrome and synthetic fixtures. The tests use embedded PGlite. These runs do not verify standalone PostgreSQL or deployment. Times are UTC completion times. Selected result lines follow each command.
 
 ## npm.cmd run build
 
-Exit 0 · 2026-12-20T08:48:36.611Z
+Exit 0 · 2026-12-20T09:14:27.081Z
 
-    Done in 3237ms
+    Done in 318ms
 
 ## npm.cmd test
 
-Exit 0 · 2026-12-20T08:49:41.407Z
+Exit 0 · 2026-12-20T09:14:58.348Z
 
-    ✔ duplicate effects, version pinning and durable timer (5.0783ms)
-    ✔ manual retry and late approval after cancellation (40.5369ms)
-    ✔ conditional review and fork join tolerate duplicated results (3.0747ms)
-    ✔ workers require IPC and relay routes are private (514.2081ms)
-    ✔ external database settings cannot start a demo (1.6653ms)
-    ✔ service connection scopes reject shared databases (8.8085ms)
-    ✔ command limits reset and isolate principals (0.5504ms)
-    ✔ workflow-engine contract maps public commands to actual handlers (11.1213ms)
-    ✔ migrate legacy rows once, preserve history and enforce balance constraints (14941.4714ms)
-    ✔ malformed event and changed rows roll back together (5089.658ms)
-    ✔ token expiry, audience, revocation and private child environment (8.9267ms)
-    ✔ runtime runs no DDL and refuses a different workspace binding (5894.69ms)
-    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (9009.9689ms)
-    ✔ React dashboard workflow-engine (526.7934ms)
-    ℹ tests 14
+    ✔ duplicate effects, version pinning and durable timer (5.1671ms)
+    ✔ manual retry and late approval after cancellation (1.2001ms)
+    ✔ conditional review and fork join tolerate duplicated results (1.3402ms)
+    ✔ workers require IPC and relay routes are private (278.4228ms)
+    ✔ external database settings cannot start a demo (1.2488ms)
+    ✔ service connection scopes reject shared databases (2.8992ms)
+    ✔ command limits reset and isolate principals (0.4976ms)
+    ✔ workflow-engine contract maps public commands to actual handlers (5.9768ms)
+    ✔ migrate legacy rows once, preserve history and enforce balance constraints (4487.2732ms)
+    ✔ malformed event and changed rows roll back together (3474.7634ms)
+    ✔ stable key survives changed business state but not a different payload or caller (3911.2035ms)
+    ✔ each protected retry authenticates again including revocation (4.4235ms)
+    ✔ absent users, unknown routes, mismatched workspaces and fake relay sources fail closed (0.9735ms)
+    ✔ token expiry, audience, revocation and private child environment (6.7533ms)
+    ✔ runtime runs no DDL and refuses a different workspace binding (5349.9909ms)
+    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (7670.0848ms)
+    ✔ React dashboard workflow-engine (215.7626ms)
+    ℹ tests 17
     ℹ suites 0
-    ℹ pass 14
+    ℹ pass 17
     ℹ fail 0
     ℹ cancelled 0
     ℹ skipped 0
     ℹ todo 0
-    ℹ duration_ms 44304.088
-
-## npm.cmd run test:protected
-
-Exit 0 · 2026-12-20T08:49:57.964Z
-
-    PASS workflow_engine 8 concurrent requests, scope, role, conflict, ownership and private operation
+    ℹ duration_ms 29424.6819
 
 ## npm.cmd run smoke
 
-Exit 0 · 2026-12-20T08:52:03.223Z
+Exit 0 · 2026-12-20T09:15:15.938Z
 
     PASS Workflow engine branch
 
 ## npm.cmd run test:browser
 
-Exit 0 · 2026-12-20T08:49:21.790Z
+Exit 0 · 2026-12-20T09:15:39.764Z
 
     UI publish Saved
     UI start Saved
@@ -63,4 +58,4 @@ Exit 0 · 2026-12-20T08:49:21.790Z
 - dashboard.png · 66896 bytes · SHA-256 4d7e76fb5bf795828389af93b795941b2ea24d77b783d61afd2110d3d26ff9a4
 - mobile.png · 43213 bytes · SHA-256 1c06f68c8e3771c68dda2198c77ea8b467865102e592829f41b32df86dfffa1a
 
-The browser test used a fresh profile at two viewport sizes, submitted sample commands, checked API state and reloaded the page before capture. It does not cover all paths, assistive devices or physical mobile browsers. External database permissions, backups, TLS, crash recovery and public hosting remain unverified.
+The browser workflow checked saved state after reloading and horizontal overflow at 1440 × 1120 and 412 × 915. It covers selected actions in desktop Chrome with two viewport sizes.
