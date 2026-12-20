@@ -1,20 +1,39 @@
 # Workflow engine
 
+[![Local tests · 17 passed](docs/tests.svg)](docs/VERIFICATION.md) [![Demo · synthetic](docs/mode.svg)](docs/workflow.md) [![Release · prototype](docs/stage.svg)](#release-limitations)
+
 Run approvals, delays and parallel tasks with a durable decision trail. Publish a versioned sequence or a conditional approval path. A run pins its version. Parallel steps join by branch key, delays persist a deadline, and duplicate action delivery reuses receipts. Mail is simulated locally.
+
+## Features
+
+- Publish a workflow version and start a run with a trigger identifier.
+- Review an approval, inspect branches and follow delayed steps.
+- Inspect run history and mock effects without sending real mail.
 
 **[Open the local application](http://127.0.0.1:4200/)** after starting the gateway. A public demo has not been deployed. The local link works only on a machine running this checkout.
 
-![Workflow engine after the example workflow](docs/screenshots/dashboard.png)
+## Synthetic demo
+
+A completed onboarding sequence, its decision history and execution path.
+
+[![Workflow engine desktop · A completed onboarding sequence, its decision history and execution path.](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
+
+<details>
+<summary>Mobile layout at 412 × 915</summary>
+
+![Workflow engine in a narrow Chrome viewport](docs/screenshots/mobile.png)
+
+</details>
 
 [Mobile preview](docs/screenshots/mobile.png) · [Workflow details](docs/workflow.md) · [OpenAPI 3.1](docs/openapi.json) · [Operations](docs/OPERATIONS.md) · [Verification evidence](docs/VERIFICATION.md)
 
-These screenshots are captures from the running React app with synthetic data. The desktop viewport is 1440 × 1120 and the mobile viewport is 412 × 915. Both were captured after a browser reload.
+The badges summarize a local run and are updated manually. There is no CI result implied. These screenshots are captures from the running React app with synthetic data. The desktop viewport is 1440 × 1120 and the mobile viewport is 412 × 915. Both were captured after a browser reload.
 
 ## Run locally
 
 This repository is self-contained. Use Node.js 26 and npm 11. The workspace was tested on Windows with Node 26.15.1. The default backend runs embedded PostgreSQL using PGlite. No PostgreSQL daemon, Docker, API key or external service is needed for the local example.
 
-For a fresh clone, first restore the lockfile using `npm ci --registry=https://registry.npmjs.org`. The prepared local copy already has installed dependencies. From the repository root run
+For a fresh clone, first restore the lockfile using `npm ci --registry=https://registry.npmjs.org`. Skip restoration when the locked dependencies are already present. From the repository root run
 
 ```sh
 npm run build
@@ -35,6 +54,8 @@ Start with empty scratch storage and the default sample values. The All tab show
 
 ## Architecture
 
+This edition packages the original `10-workflows` project under [app](app). The designer, orchestrator and actions handlers retain their original business logic. The shared project selector has been replaced by a direct React import. The worker runtime, test utilities and storage code live in [core](core). No sibling checkout or parent workspace is required.
+
 ```text
 React UI → Node HTTP gateway → private child IPC → three Node workers
 designer → workflow_engine_<workspace>_designer
@@ -54,9 +75,15 @@ The gateway serves the React bundle, validates requests and projects the role-sp
 - [Application definition](app/app.js) declares the commands. [Policy](app/policy.js) implements ownership and response filtering. [Gateway](core/start.js) and [worker](core/worker.js) form the runtime.
 - [SQL migration](core/migrations/001.sql), [domain tables](core/records.js) and [persistence adapter](core/db.js) implement durable records and message handling. Domain rows retain JSONB payloads and selected typed columns and constraints.
 
+### Storage and delivery
+
+Each worker has a separate store. The default PGlite data directory is `.data/` under the repository root. Ephemeral mode uses memory and loses changes at shutdown. Run a single gateway per data directory. The migration creates the inbox, outbox, service lock, audit and version tables. The record adapter builds a `domain_<collection>` table for each collection above, with ordered JSONB rows and selected generated columns. Version 2 binds a database to its project, workspace and service. Do not run the SQL file alone.
+
+A worker processes writes sequentially. The gateway checks each sender for one queued message every 150 ms. A later projection may lag the command response. The three workers share the gateway lifecycle and cannot be deployed as separate network replicas. See [staging instructions](deploy/STAGING.md).
+
 ## API reference
 
-Use GET /api for the combined dashboard, GET /v1/{service} for one projection or POST the documented command fields as JSON. The following request is for the local synthetic instance. It persists a write. Repeating the same key and body returns its original result.
+Use GET /api for the combined dashboard, GET /v1/{service} for one projection or POST the documented command fields as JSON. The following request is for the local synthetic instance. It persists a write. For an uncertain write, repeat the same command and key with the same identity, workspace, role and input while access still applies. A changed payload can return HTTP 409. A role change can also invalidate a prior receipt. Check the stored state before issuing a new key.
 
 ```powershell
 $body = '{"name":"Onboarding","steps":"task,approval,delay,mail","seconds":"3"}'
@@ -100,6 +127,8 @@ Use separate runtime and migrator identities. Only the local PGlite path was exe
 Follow the [migration and rollback procedure](docs/OPERATIONS.md). With only migration settings and LAB_WORKSPACE run `npm run migrate`. Then start the app with only restricted runtime credentials, matching workspace, LAB_ORIGIN, bearer identities and NODE_ENV=production. Verify ownership and grants before staging. The [Linux service template](deploy/workflow-engine.service) has not been deployed. Use an HTTPS reverse proxy on the same host. Do not publicly expose demo mode.
 
 ## Tests and operation
+
+Run from the root with local demo defaults and unused test ports. The [local record](docs/VERIFICATION.md) distinguishes the latest build, unit and smoke checks from earlier browser evidence. The protected and browser commands below are optional additional checks.
 
 ```sh
 npm run build

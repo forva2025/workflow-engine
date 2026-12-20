@@ -1,5 +1,19 @@
 # Local verification · Workflow engine
 
+## Latest local verification
+
+The application code at `ef95fb97f408` passed 17 tests with synthetic data and PGlite. The following commands ran from this checkout using installed dependencies. No remote CI or staging system was used.
+
+| Command | Exit | Finished UTC |
+|---|---:|---|
+| `npm.cmd run build` | 0 | 2026-12-20T09:23:50.330Z |
+| `npm.cmd test` | 0 | 2026-12-20T09:24:18.844Z |
+| `npm.cmd run smoke` | 0 | 2026-12-20T09:24:52.871Z |
+
+## Earlier run and screenshot provenance
+
+The following results are retained from the previous local run. The browser workflow was not repeated for this documentation update.
+
 Windows with Node.js v26.15.1, existing dependencies, installed Chrome and synthetic fixtures. The tests use embedded PGlite. These runs do not verify standalone PostgreSQL or deployment. Times are UTC completion times. Selected result lines follow each command.
 
 ## npm.cmd run build
